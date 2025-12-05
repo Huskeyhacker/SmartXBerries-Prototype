@@ -1,36 +1,45 @@
-# Day 2 — Sensors kinda working, servo is annoying
+today I actually got hands-on instead of just simulating everything. grabbed a breadboard and a spare Arduino Uno I had lying around and started playing around with basic sensor code just to get a feel for how this might work.
 
-spent most of today just trying to get the HX711 to give me consistent readings. it works but wow there's a lot of noise.
+Progress
 
-## Progress
+wired up a cheap IR obstacle sensor to an Arduino Uno (since my ESP32 jumper wires are a mess)
 
-- Got the HX711 connected to ESP32 pins 16 and 17. used the HX711 library from Arduino and it actually compiled first try (rare)
-- Calibration is weird. I used a 100g weight I had lying around and followed a tutorial. the readings jump around ±5g which seems... not great?
-- IR sensor test: pointed it at a marble, a coin, and a gooseberry. detects them all but the range is like 2-4cm max. gonna need to position it carefully
+opened Arduino IDE and wrote a tiny sketch that prints HIGH when something is close. it worked first try which was kinda hype ngl
 
-## Servo pain
+tested detecting random objects: gooseberry-sized stuff, a pen cap, a coin, and my finger — pretty consistent within 2–4cm range
 
-the SG90 servo is so annoying. when I power it from the ESP32's 5V pin it makes the whole board reboot sometimes. I think it's drawing too much current?
+Load cell experiment (baby steps)
 
-added a 100µF capacitor across the servo power lines and that helped a bit. still jitters when moving though. might need to:
-- use an external 5V supply
-- get a better quality servo
-- add more capacitance
+I don’t have the HX711 breakout yet, so I just watched serial monitor output from a fake analog sensor in Arduino IDE to get used to the logic. basically I just want:
 
-## Mechanical design thoughts
+if (berry_detected) {
+  openGate();
+  closeGate();
+}
 
-I'm thinking:
-- vertical tube/chute for berries
-- servo gate at bottom (either slide or rotating flap?)
-- IR sensor just above gate to detect if berry is there
-- load cell platform below where berry drops
 
-the tricky part is making sure berries don't get stuck and only one drops at a time. might need to add vibration or a slight angle?
+simple in theory… probably chaos in practice lol
 
-## Tomorrow's plan
+Servo test attempt
 
-- breadboard the whole circuit with separate 5V supply for servo
-- write basic code: detect berry → open gate → close gate
-- start sketching mechanical parts in CAD
+plugged a small SG90 servo into the Uno using the Servo library just to see movement. it jitters a bit at certain angles, but at least now I know:
 
-small wins today but still lots to figure out. this is harder than I thought lol
+servo works
+
+I can control movement in small angles
+
+timing is gonna matter a lot for “one gooseberry at a time”
+
+What went weird
+
+breadboard wires everywhere. I need better jumper wires fr. also the servo randomly pulled too much power and my Arduino reset once, so I definitely need a separate 5V supply later.
+
+Tomorrow’s plan
+
+try basic code: detect IR sensor → move servo a little → stop
+
+start designing V1 schematic in KiCad
+
+list out exact parts for funding request
+
+feels good to actually touch hardware after so much planning. imma definitely need funding soon once I get all the real modules ordered lol

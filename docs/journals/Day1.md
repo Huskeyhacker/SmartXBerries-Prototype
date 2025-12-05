@@ -1,23 +1,36 @@
-# Day 1 — Starting the gooseberry vending machine thing
+okay so I finally decided to actually start building this. been thinking about it for weeks but today I sat down and began planning out what parts I need and how I’m going to test stuff before ordering everything.
 
-okay so I finally decided to actually start building this. been thinking about it for weeks but today I sat down and ordered some parts.
+What I did today
 
-## What I did today
+Spent like an hour researching load cell modules. I’m leaning toward the HX711 breakout board because everyone uses it and there are tons of Arduino examples online.
 
-- Looked at a bunch of load cell modules on AliExpress. went with the HX711 breakout board because everyone seems to use it and there's tons of Arduino libraries
-- Bought some cheap IR obstacle sensor modules. honestly not sure if they'll be sensitive enough for tiny berries but we'll see
-- Started sketching out ideas for the dispenser mechanism. thinking maybe a tube with a servo-controlled gate at the bottom? gravity feed seems simplest
+Looked at some cheap IR obstacle sensor modules. not sure if they’re sensitive enough for tiny berries but I’ll try simulating them first.
 
-## Problems already lol
+Started sketching out possible dispenser mechanisms in my notebook. gravity feed with a servo gate seems simplest right now.
 
-- I have no idea how to calibrate a load cell. like I get the concept but the actual code looks intimidating
-- The servo I have (SG90) is super cheap and kinda jittery. might need a better one or at least add a capacitor
-- Still figuring out how to make sure only ONE berry drops at a time. that's gonna be the hard part
+Simulated experiments instead of hardware
 
-## Tomorrow
+I don’t actually have the sensors or load cell yet, so I played around in Tinkercad and watched a few videos to understand how these modules behave.
 
-- Try connecting the HX711 to my ESP32 and see if I can get ANY reading
-- Test the IR sensor with different objects to see how reliable it is
-- Maybe start designing a simple chute in Fusion 360?
+watching people calibrate HX711 is kinda terrifying lol
 
-honestly feeling a bit overwhelmed but also excited. let's see if this actually works.
+IR sensors look super simple but the range is really short, which might help actually
+
+Thoughts / problems I can see coming
+
+Calibrating a load cell looks confusing because of noise and drift
+
+My cheap SG90 servo might be too jittery for precise single-berry movement
+
+The hardest design problem: making sure only ONE berry drops at a time
+
+Tomorrow
+
+simulate HX711 wiring with ESP32 in Tinkercad or Wokwi
+
+draw a simple chute mechanism idea in 3D (Fusion 360 or Onshape)
+
+make a small parts list for funding request later
+
+kinda nervous about the mechanical part, but also excited to see if this actually works.
+(ignore my goofy grammar mistaeks)

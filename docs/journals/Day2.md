@@ -1,45 +1,39 @@
-today I actually got hands-on instead of just simulating everything. grabbed a breadboard and a spare Arduino Uno I had lying around and started playing around with basic sensor code just to get a feel for how this might work.
+Today I built a little detection system using an ultrasonic sensor, Arduino UNO, and a breadboard just to test some logic ideas for SmartXBerries. Instead of just printing values in the Serial Monitor, I made a full visual desktop GUI in Processing so I can see OPEN / CLOSED states in real time.
 
-Progress
+What I did today:
 
-wired up a cheap IR obstacle sensor to an Arduino Uno (since my ESP32 jumper wires are a mess)
+Wired an HC-SR04 ultrasonic sensor to Arduino UNO and wrote code to detect whether an object is within a threshold distance.
 
-opened Arduino IDE and wrote a tiny sketch that prints HIGH when something is close. it worked first try which was kinda hype ngl
+Added smoothing using a small sample buffer so readings are less noisy.
 
-tested detecting random objects: gooseberry-sized stuff, a pen cap, a coin, and my finger — pretty consistent within 2–4cm range
+Wrote a Processing (Java-based) dashboard that listens to the serial port and displays a big OPEN (green) or CLOSED (red) panel, plus a console log with timestamps.
 
-Load cell experiment (baby steps)
+Also tested a servo on the breadboard just to start thinking about mechanical gating.
 
-I don’t have the HX711 breakout yet, so I just watched serial monitor output from a fake analog sensor in Arduino IDE to get used to the logic. basically I just want:
+Technical notes
 
-if (berry_detected) {
-  openGate();
-  closeGate();
-}
+Arduino prints only OPEN or CLOSED, and Processing updates the UI by color + text.
 
+Added connection indicator, pulsing visuals, console scroller, and basic error handling in Processing.
 
-simple in theory… probably chaos in practice lol
+Threshold currently set to 10 cm — adjustable based on chute design later.
 
-Servo test attempt
+Servo power will probably need a separate 5V source, because it made the Arduino reset once.
 
-plugged a small SG90 servo into the Uno using the Servo library just to see movement. it jitters a bit at certain angles, but at least now I know:
+What worked;
 
-servo works
+GUI looks actually clean and reacts instantly when I move objects near the sensor.
 
-I can control movement in small angles
+Ultrasonic readings are surprisingly stable for this simple setup.
 
-timing is gonna matter a lot for “one gooseberry at a time”
+Console logging the state change with timestamps is super satisfying.
 
-What went weird
+What’s next;
 
-breadboard wires everywhere. I need better jumper wires fr. also the servo randomly pulled too much power and my Arduino reset once, so I definitely need a separate 5V supply later.
+Use this same system to detect when a berry is blocking the chute.
 
-Tomorrow’s plan
+Try integrating servo movement on state change (OPEN → CLOSED).
 
-try basic code: detect IR sensor → move servo a little → stop
+Probably going to start designing V1 PCB using ESP32 instead of Arduino Uno.
 
-start designing V1 schematic in KiCad
-
-list out exact parts for funding request
-
-feels good to actually touch hardware after so much planning. imma definitely need funding soon once I get all the real modules ordered lol
+I’m definitely going to need funding soon for proper load cells, a better servo, and PCB manufacturing once this basic detection system is stable.

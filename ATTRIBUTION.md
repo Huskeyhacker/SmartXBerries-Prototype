@@ -30,7 +30,8 @@ While this project is released under the MIT License (see LICENSE.TXT), which al
 For questions about attribution, branding, or licensing:
 - **FAITHXDESIGNS**
 - Creator: Muhammad U
-
+- Instagram: FaithXDesigns
+- faithxdesigns@gmail.com
 ---
 
 *This document does not modify the MIT License terms but adds attribution requirements for final products and commercial use.*

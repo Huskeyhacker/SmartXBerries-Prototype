@@ -39,7 +39,7 @@ This project combines:
 
 1. **Clone the repository**
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/Huskeyhacker/SmartXBerries-Prototype
    cd SmartXBerries-Prototype
    ```
 

@@ -1,0 +1,102 @@
+
+########################################
+# GENERAL
+########################################
+
+# OS / temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+
+########################################
+# GIT
+########################################
+
+# No local config files
+*.orig
+
+########################################
+# KICAD
+########################################
+
+# Backup and autosave files
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*~ 
+
+# KiCad generated files
+*.net
+*.xml
+*.dsn
+*.rpt
+
+# Fabrication outputs
+*.pos
+*.gbr
+*.gtl
+*.gbl
+*.gts
+*.gbs
+*.gto
+*.gbo
+*.drl
+*.zip
+
+########################################
+# FIRMWARE / ARDUINO / PLATFORMIO
+########################################
+
+# Arduino build files
+*.ino.cpp
+*.elf
+*.map
+
+# PlatformIO
+.pio/
+.vscode/
+
+########################################
+# BACKEND / NODE / PYTHON (optional)
+########################################
+
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+
+########################################
+# JAVA / GRADLE (important!)
+########################################
+
+.gradle/
+build/
+*.class
+*.jar
+
+########################################
+# IDE / EDITORS
+########################################
+
+# VS Code
+.vscode/
+.history/
+
+# IntelliJ / JetBrains
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+########################################
+# WINDOWS TRASH
+########################################
+
+$RECYCLE.BIN/

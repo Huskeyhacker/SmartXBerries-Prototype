@@ -1,0 +1,14 @@
+// TODO: Create minimal schematic for ESP32 vending controller
+//
+// Required components:
+// - ESP32-WROOM-32 module
+// - HX711 load cell amplifier interface
+// - IR sensor input circuit
+// - Servo motor driver/connector
+// - Power regulation (5V and 3.3V)
+// - USB-to-serial interface
+// - Programming headers
+// - Status LEDs
+// - Decoupling capacitors
+//
+// This is a placeholder file. Actual KiCad schematic design coming soon.

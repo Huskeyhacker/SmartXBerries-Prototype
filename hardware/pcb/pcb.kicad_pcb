@@ -1,0 +1,11 @@
+// TODO: Create PCB layout for ESP32 vending controller
+//
+// Board considerations:
+// - Keep HX711 traces short and away from noisy signals
+// - Separate power planes for digital and analog if possible
+// - Add test points for debugging
+// - Mount holes for mechanical integration
+// - Connector positions aligned with enclosure design
+// - Consider EMI and noise reduction
+//
+// This is a placeholder file. Actual KiCad PCB layout coming soon.
